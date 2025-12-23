@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search and find available cars at AutoDrive">
+    <title>Find Cars - AutoDrive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">🚗 AutoDrive</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html" class="active">Find Cars</a></li>
+                    <li><a href="reserve.html">Reserve</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+                <div class="nav-auth">
+                    <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+                    <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Search Content -->
+        <main class="main-content">
+            <div class="container">
+                <h1 class="mb-3">Find Your Perfect Car</h1>
+
+                <!-- Search Filters -->
+                <div class="search-filters">
+                    <h4 class="mb-3">Search Filters</h4>
+                    <div class="filter-row">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Brand</label>
+                            <input type="text" id="filter-brand" class="form-control" placeholder="e.g. Toyota">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Model</label>
+                            <input type="text" id="filter-model" class="form-control" placeholder="e.g. Camry">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Year</label>
+                            <input type="number" id="filter-year" class="form-control" placeholder="e.g. 2024">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Category</label>
+                            <select id="filter-category" class="form-control">
+                                <option value="">All Categories</option>
+                                <option value="Economy">Economy</option>
+                                <option value="Sedan">Sedan</option>
+                                <option value="SUV">SUV</option>
+                                <option value="Luxury">Luxury</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Electric">Electric</option>
+                                <option value="Hybrid">Hybrid</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Min Price/Day</label>
+                            <input type="number" id="filter-min-price" class="form-control" placeholder="$0">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Max Price/Day</label>
+                            <input type="number" id="filter-max-price" class="form-control" placeholder="$500">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Office Location</label>
+                            <select id="filter-office" class="form-control">
+                                <option value="">All Offices</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; display: flex; align-items: flex-end; gap: 0.5rem;">
+                            <button onclick="searchCars()" class="btn btn-primary">Search</button>
+                            <button onclick="clearFilters()" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Results -->
+                <div id="search-results">
+                    <div class="flex-center" style="padding: 3rem;">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-bottom">
+                    <p>&copy; 2024 AutoDrive Car Rental. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

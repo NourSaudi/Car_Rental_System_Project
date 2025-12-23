@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to AutoDrive - Access your car rental account">
+    <title>Login - AutoDrive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="index.html" class="logo">🚗 AutoDrive</a>
+                <h2>Welcome Back</h2>
+                <p>Login to access your account</p>
+            </div>
+
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+
+            <div class="text-center mt-3">
+                <p>Don't have an account? <a href="register.html">Register here</a></p>
+                <p class="mt-2"><a href="index.html">← Back to Home</a></p>
+            </div>
+
+            <div class="mt-4" style="padding: 1rem; background: var(--surface-light); border-radius: var(--radius); font-size: 0.875rem;">
+                <p class="text-muted mb-1"><strong>Demo Account:</strong></p>
+                <p class="text-muted mb-0">Email: ahmed@test.com</p>
+                <p class="text-muted mb-0">Password: ahmed</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AutoDrive Admin Panel - Manage cars, reservations, and customers">
+    <title>Admin Panel - AutoDrive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">🚗 AutoDrive</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Find Cars</a></li>
+                    <li><a href="reserve.html">Reserve</a></li>
+                    <li><a href="admin.html" class="active">Admin</a></li>
+                </ul>
+                <div class="nav-auth">
+                    <a href="reports.html" class="btn btn-secondary btn-sm">Reports</a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <div class="container">
+                <!-- Admin Login Form -->
+                <div id="admin-login-form" class="card" style="max-width: 450px; margin: 3rem auto;">
+                    <div class="card-header">
+                        <h4 style="margin: 0;">Admin Login</h4>
+                    </div>
+                    <div class="card-body">
+                        <form onsubmit="handleAdminLogin(event)">
+                            <div class="form-group">
+                                <label class="form-label" for="admin_username">Username</label>
+                                <input type="text" id="admin_username" class="form-control" placeholder="Enter username" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="admin_password">Password</label>
+                                <input type="password" id="admin_password" class="form-control" placeholder="Enter password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                        </form>
+                        <div class="mt-3" style="padding: 1rem; background: var(--surface-light); border-radius: var(--radius); font-size: 0.875rem;">
+                            <p class="text-muted mb-1"><strong>Demo Admin:</strong></p>
+                            <p class="text-muted mb-0">Username: admin</p>
+                            <p class="text-muted mb-0">Password: admin</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Dashboard -->
+                <div id="admin-dashboard" class="hidden">
+                    <div class="flex-between mb-4">
+                        <h1 style="margin: 0;">Admin Dashboard</h1>
+                        <div class="flex gap-2">
+                            <a href="reports.html" class="btn btn-secondary">View Reports</a>
+                            <button onclick="adminLogout()" class="btn btn-outline">Logout</button>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-total-cars">0</div>
+                            <div class="stat-label">Total Cars</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-active-reservations">0</div>
+                            <div class="stat-label">Active Reservations</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-total-customers">0</div>
+                            <div class="stat-label">Customers</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="stat-total-revenue">$0</div>
+                            <div class="stat-label">Total Revenue</div>
+                        </div>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="cars-tab" onclick="switchTab('cars-tab')">Cars</button>
+                        <button class="tab-btn" data-tab="reservations-tab" onclick="switchTab('reservations-tab')">Reservations</button>
+                    </div>
+
+                    <!-- Cars Tab -->
+                    <div class="tab-content active" id="cars-tab">
+                        <div class="flex-between mb-3">
+                            <h3 style="margin: 0;">Car Management</h3>
+                            <button onclick="showAddCarModal()" class="btn btn-primary">+ Add Car</button>
+                        </div>
+                        <div class="table-container" id="admin-cars-table">
+                            <div class="flex-center" style="padding: 3rem;">
+                                <div class="spinner"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reservations Tab -->
+                    <div class="tab-content" id="reservations-tab">
+                        <h3 class="mb-3">Reservation Management</h3>
+                        <div class="table-container" id="admin-reservations-table">
+                            <div class="flex-center" style="padding: 3rem;">
+                                <div class="spinner"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-bottom">
+                    <p>&copy; 2024 AutoDrive Car Rental. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Add Car Modal -->
+    <div class="modal-overlay" id="add-car-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h4 style="margin: 0;">Add New Car</h4>
+                <button class="modal-close" onclick="closeAddCarModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="add-car-form" onsubmit="addCar(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="car_plate_id">Plate ID *</label>
+                            <input type="text" id="car_plate_id" class="form-control" placeholder="NYC-XXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="car_brand">Brand *</label>
+                            <input type="text" id="car_brand" class="form-control" placeholder="e.g. Toyota" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="car_model">Model *</label>
+                            <input type="text" id="car_model" class="form-control" placeholder="e.g. Camry" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="car_year">Year *</label>
+                            <input type="number" id="car_year" class="form-control" placeholder="2024" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="car_color">Color *</label>
+                            <input type="text" id="car_color" class="form-control" placeholder="e.g. White" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="car_category">Category *</label>
+                            <select id="car_category" class="form-control" required>
+                                <option value="">Select Category</option>
+                                <option value="Economy">Economy</option>
+                                <option value="Sedan">Sedan</option>
+                                <option value="SUV">SUV</option>
+                                <option value="Luxury">Luxury</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Electric">Electric</option>
+                                <option value="Hybrid">Hybrid</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="car_price">Price per Day ($) *</label>
+                            <input type="number" id="car_price" class="form-control" placeholder="100" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="car_office_id">Office *</label>
+                            <select id="car_office_id" class="form-control" required>
+                                <option value="">Select Office</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Add Car</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="payment-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h4 style="margin: 0;">Record Payment</h4>
+                <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="payment-form" onsubmit="processPayment(event)">
+                    <input type="hidden" id="payment_reservation_id">
+                    <div class="form-group">
+                        <label class="form-label" for="payment_amount">Amount ($)</label>
+                        <input type="number" id="payment_amount" class="form-control" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="payment_method">Payment Method</label>
+                        <select id="payment_method" class="form-control" required>
+                            <option value="Cash">Cash</option>
+                            <option value="Card">Card</option>
+                            <option value="Online">Online</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Record Payment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

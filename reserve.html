@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Make a car reservation at AutoDrive">
+    <title>Reserve a Car - AutoDrive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">🚗 AutoDrive</a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="search.html">Find Cars</a></li>
+                    <li><a href="reserve.html" class="active">Reserve</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+                <div class="nav-auth">
+                    <a href="login.html" class="btn btn-secondary btn-sm">Login</a>
+                    <a href="register.html" class="btn btn-primary btn-sm">Register</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Reservation Form -->
+        <main class="main-content">
+            <div class="container" style="max-width: 700px;">
+                <h1 class="text-center mb-4">Reserve a Car</h1>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h4 style="margin: 0;">Reservation Details</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="reservation-form" onsubmit="createReservation(event)">
+                            <div class="form-group">
+                                <label class="form-label" for="car_id">Select Car *</label>
+                                <select id="car_id" class="form-control" required onchange="calculateTotal()">
+                                    <option value="">Loading cars...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="pickup_date">Pickup Date *</label>
+                                    <input type="date" id="pickup_date" class="form-control" required onchange="calculateTotal()">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="return_date">Return Date *</label>
+                                    <input type="date" id="return_date" class="form-control" required onchange="calculateTotal()">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="pickup_office">Pickup Office *</label>
+                                    <select id="pickup_office" class="form-control" required>
+                                        <option value="">Loading offices...</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="dropoff_office">Drop-off Office *</label>
+                                    <select id="dropoff_office" class="form-control" required>
+                                        <option value="">Loading offices...</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="card-body" style="background: var(--surface-light); border-radius: var(--radius); margin-bottom: 1.5rem;">
+                                <h4 id="total_cost" style="margin: 0; text-align: center;">Select car and dates to see total</h4>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                                Confirm Reservation
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="text-center mt-3">
+                    <p class="text-muted">Need to find a car first? <a href="search.html">Browse available cars</a></p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-bottom">
+                    <p>&copy; 2024 AutoDrive Car Rental. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
